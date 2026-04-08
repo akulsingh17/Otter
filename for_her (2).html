@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You 🤍</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --indigo: #6366f1;
+    --violet: #a855f7;
+    --rose: #fda4af;
+    --lavender: #c4b5fd;
+    --text: #f1f5f9;
+    --muted: #cbd5f5;
+    --glass: rgba(255,255,255,0.06);
+    --glass-border: rgba(255,255,255,0.12);
+  }
+
+  html, body {
+    height: 100%;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  body {
+    background: #080b1a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .bg-gradient {
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 70% 60% at 20% 30%, rgba(99,102,241,0.18) 0%, transparent 70%),
+      radial-gradient(ellipse 60% 50% at 80% 70%, rgba(168,85,247,0.14) 0%, transparent 70%),
+      radial-gradient(ellipse 80% 80% at 50% 50%, #0f172a 0%, #080b1a 100%);
+    z-index: 0;
+  }
+
+  .stars {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+  }
+  .star {
+    position: absolute;
+    border-radius: 50%;
+    background: white;
+    animation: twinkle var(--d) ease-in-out infinite alternate;
+    animation-delay: var(--dl);
+  }
+  @keyframes twinkle {
+    from { opacity: 0.08; transform: scale(0.8); }
+    to   { opacity: 0.65; transform: scale(1.3); }
+  }
+
+  .card {
+    position: relative;
+    z-index: 5;
+    width: 340px;
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    border-radius: 28px;
+    padding: 2.4rem 2rem 2rem;
+    text-align: center;
+    box-shadow:
+      0 32px 80px rgba(0,0,0,0.6),
+      inset 0 1px 0 rgba(255,255,255,0.1);
+    animation: cardIn 0.8s cubic-bezier(0.34,1.56,0.64,1) both;
+  }
+  @keyframes cardIn {
+    from { opacity: 0; transform: translateY(30px) scale(0.95); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .otter-ring {
+    width: 175px;
+    height: 175px;
+    border-radius: 50%;
+    margin: 0 auto 1.4rem;
+    position: relative;
+    transition: transform 0.55s cubic-bezier(0.34,1.56,0.64,1);
+  }
+  .otter-ring.hugged {
+    transform: scale(1.15);
+  }
+  .otter-ring::before {
+    content: '';
+    position: absolute;
+    inset: -4px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--indigo), var(--rose), var(--violet));
+    z-index: -1;
+    opacity: 0.6;
+    transition: opacity 0.5s;
+  }
+  .otter-ring.hugged::before {
+    opacity: 1;
+    animation: spinBorder 3s linear infinite;
+  }
+  @keyframes spinBorder {
+    to { transform: rotate(360deg); }
+  }
+  .pulse {
+    position: absolute;
+    inset: -4px;
+    border-radius: 50%;
+    border: 2px solid var(--rose);
+    opacity: 0;
+  }
+  .pulse.active {
+    animation: pulseOut 2.2s ease-out infinite;
+  }
+  @keyframes pulseOut {
+    0%  { transform: scale(1); opacity: 0.5; }
+    100%{ transform: scale(1.4); opacity: 0; }
+  }
+  .otter-img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+    transition: opacity 0.35s ease;
+    background: #1e1b4b;
+  }
+
+  .eyebrow {
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--lavender);
+    opacity: 0.75;
+    margin-bottom: 0.45rem;
+  }
+  h1 {
+    font-family: 'Lora', serif;
+    font-weight: 400;
+    font-size: 21px;
+    color: var(--text);
+    margin-bottom: 1.1rem;
+    line-height: 1.35;
+  }
+  .quote {
+    font-family: 'Lora', serif;
+    font-style: italic;
+    font-size: 13.5px;
+    color: var(--muted);
+    line-height: 2;
+    text-align: left;
+    border-left: 2px solid rgba(196,181,253,0.35);
+    padding-left: 1rem;
+    margin-bottom: 1.6rem;
+  }
+
+  .btn {
+    border: none;
+    outline: none;
+    cursor: pointer;
+    padding: 11px 26px;
+    border-radius: 50px;
+    background: linear-gradient(135deg, var(--indigo), var(--violet));
+    color: white;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: 0.3px;
+    box-shadow: 0 6px 24px rgba(99,102,241,0.4);
+    transition: transform 0.2s, box-shadow 0.2s, opacity 0.4s;
+  }
+  .btn:hover  { transform: translateY(-2px); box-shadow: 0 10px 32px rgba(99,102,241,0.55); }
+  .btn:active { transform: scale(0.97); }
+  .btn:disabled { opacity: 0.45; cursor: default; transform: none; box-shadow: none; }
+
+  .msg {
+    display: none;
+    margin-top: 1.4rem;
+    font-size: 14px;
+    color: var(--lavender);
+    line-height: 1.9;
+  }
+  .msg.show {
+    display: block;
+    animation: fadeUp 0.6s ease both;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .divider {
+    width: 36px;
+    height: 1px;
+    background: rgba(196,181,253,0.3);
+    margin: 0 auto 1.1rem;
+  }
+
+  .fheart {
+    position: fixed;
+    pointer-events: none;
+    z-index: 20;
+    animation: floatUp var(--fd) ease-out forwards;
+    animation-delay: var(--fdl);
+  }
+  @keyframes floatUp {
+    0%   { transform: translateY(0) rotate(var(--fr)) scale(0.5); opacity: 0; }
+    12%  { opacity: 1; transform: translateY(-6vh) rotate(calc(var(--fr) * -0.5)) scale(1); }
+    70%  { opacity: 0.8; }
+    100% { transform: translateY(-92vh) rotate(var(--fr)) scale(0.7); opacity: 0; }
+  }
+
+  .wave { display: inline-block; animation: wave 2.5s ease-in-out infinite; transform-origin: 70% 70%; }
+  @keyframes wave {
+    0%,100%{ transform: rotate(0deg); }
+    15%{ transform: rotate(14deg); }
+    30%{ transform: rotate(-8deg); }
+    45%{ transform: rotate(14deg); }
+    60%{ transform: rotate(-4deg); }
+    75%{ transform: rotate(10deg); }
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-gradient"></div>
+<div class="stars" id="stars"></div>
+
+<div class="card">
+  <div class="otter-ring" id="ring">
+    <div class="pulse" id="pulse"></div>
+    <!-- single cute otter floating -->
+    <img class="otter-img" id="otter"
+      src="https://media.giphy.com/media/3o7TKtnuHOHHUjR38Y/giphy.gif"
+      alt="cute otter">
+  </div>
+
+  <p class="eyebrow">for you &nbsp;<span class="wave">🤍</span></p>
+  <h1>Hey you,&nbsp; I see you</h1>
+
+  <div class="quote">
+    "What grace would love hold,<br>
+    if it only bloomed in our best light,<br>
+    and not in the quiet shadows<br>
+    where we are most undone?"
+  </div>
+
+  <button class="btn" id="btn" onclick="reveal()">Click if it feels heavy</button>
+
+  <div class="msg" id="msg">
+    <div class="divider"></div>
+    I'm right here with you. 🤍<br><br>
+    You don't have to carry this alone.<br>
+    Whenever you're ready to talk,<br>
+    I'm all ears — and all heart. 🫶
+  </div>
+</div>
+
+<script>
+  // Stars
+  (function() {
+    var c = document.getElementById('stars');
+    for (var i = 0; i < 90; i++) {
+      var s = document.createElement('div');
+      s.className = 'star';
+      var sz = (Math.random() * 2.2 + 0.8).toFixed(1);
+      s.style.cssText =
+        'width:' + sz + 'px;height:' + sz + 'px;' +
+        'left:' + (Math.random()*100).toFixed(1) + '%;' +
+        'top:'  + (Math.random()*100).toFixed(1) + '%;' +
+        '--d:'  + (Math.random()*2 + 1.2).toFixed(1) + 's;' +
+        '--dl:' + (Math.random()*4).toFixed(1) + 's;';
+      c.appendChild(s);
+    }
+  })();
+
+  var EMOJIS = ['💗','💜','🤍','💕','🩷','💞','✨','🫶','🌙','💫','🦦'];
+  var done = false;
+
+  function reveal() {
+    if (done) return;
+    done = true;
+
+    var ring  = document.getElementById('ring');
+    var otter = document.getElementById('otter');
+    var pulse = document.getElementById('pulse');
+    var btn   = document.getElementById('btn');
+    var msg   = document.getElementById('msg');
+
+    ring.classList.add('hugged');
+    pulse.classList.add('active');
+    btn.disabled = true;
+    btn.textContent = 'Sending you a hug 🤗';
+
+    // Fade out, swap to two otters hugging GIF, fade in
+    setTimeout(function() {
+      otter.style.opacity = '0';
+      setTimeout(function() {
+        // Monterey Bay Aquarium – two sea otters hugging ✅ reliable
+        otter.src = 'https://media.giphy.com/media/2A45hAogYCigoqRhZF/giphy.gif';
+        otter.style.opacity = '1';
+      }, 380);
+    }, 280);
+
+    msg.classList.add('show');
+    spawnHearts(20);
+    setTimeout(function() { spawnHearts(14); }, 2200);
+    setTimeout(function() { spawnHearts(10); }, 4200);
+  }
+
+  function spawnHearts(n) {
+    for (var i = 0; i < n; i++) {
+      (function() {
+        setTimeout(function() {
+          var h = document.createElement('div');
+          h.className = 'fheart';
+          h.textContent = EMOJIS[Math.floor(Math.random() * EMOJIS.length)];
+          var dur = (3.5 + Math.random() * 2.5).toFixed(1);
+          var delay = (Math.random() * 0.5).toFixed(2);
+          h.style.cssText =
+            'left:' + (8 + Math.random() * 84).toFixed(1) + 'vw;' +
+            'bottom:4vh;' +
+            'font-size:' + (14 + Math.random() * 14).toFixed(0) + 'px;' +
+            '--fd:' + dur + 's;' +
+            '--fdl:' + delay + 's;' +
+            '--fr:' + (Math.random() * 30 - 15).toFixed(0) + 'deg;';
+          document.body.appendChild(h);
+          setTimeout(function() { h.remove(); }, (parseFloat(dur) + parseFloat(delay) + 0.5) * 1000);
+        }, i * 100);
+      })();
+    }
+  }
+</script>
+</body>
+</html>
